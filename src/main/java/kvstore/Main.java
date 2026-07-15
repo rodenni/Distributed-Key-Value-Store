@@ -19,7 +19,7 @@ public class Main {
         Thread.sleep(3000);
 
         System.out.println("\nAfter 3 seconds:");
-        System.out.println("  name    → " + store.get("name"));      // Alice (no TTL, still here)
-        System.out.println("  session → " + store.get("session"));   // null (expired!)
+        System.out.println("Name: " + store.get("name"));      // Alice (no TTL, still here)
+        System.out.println("Session: " + store.get("session"));   // null (expired!)
     }
 }
