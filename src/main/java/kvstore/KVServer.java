@@ -54,7 +54,18 @@ private String processCommand(String input) {
 
     switch (command) {
         case "SET":
-            if (parts.length < 3) return "ERROR usage: SET <key> <value>";
+            if (parts.length < 3) return "ERROR usage: SET <key> <value> <TTL>";
+
+            if (parts.length == 4) {
+                try {
+                    int ttl = Integer.parseInt(parts[3]);
+                    store.set(parts[1], parts[2], ttl);
+                    return "OK (expires in " + ttl + "s)";
+                } catch (NumberFormatException e) {
+                    return "ERROR TTL must be a number";
+                }
+            }
+
             store.set(parts[1], parts[2]);
             return "OK";
 

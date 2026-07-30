@@ -1,14 +1,14 @@
 package kvstore;
 
-import java.util.HashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.Map;
 
 public class KVStore {
 
-    private final Map<String, String> store = new HashMap<>();
+    private final Map<String, String> store = new ConcurrentHashMap<>();
 
     // Stores expiry timestamps — key → time it expires (in milliseconds)
-    private final Map<String, Long> expiryMap = new HashMap<>();
+    private final Map<String, Long> expiryMap = new ConcurrentHashMap<>();
 
     // SET with no expiry (keeps the original behavior)
     public void set(String key, String value) {
